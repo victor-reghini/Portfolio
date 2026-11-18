@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" style="background:#090d16; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131c2e"/>
+      <stop offset="100%" stop-color="#0d1424"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Window Header -->
+  <rect x="0" y="0" width="1200" height="52" fill="#0c101c"/>
+  <circle cx="32" cy="26" r="6" fill="#ef4444"/>
+  <circle cx="52" cy="26" r="6" fill="#f59e0b"/>
+  <circle cx="72" cy="26" r="6" fill="#10b981"/>
+  <rect x="110" y="12" width="700" height="28" rx="6" fill="#172033"/>
+  <text x="130" y="31" fill="#94a3b8" font-size="13" font-family="monospace">https://github.com/victor-reghini/Biblioteca • Java 17 | Spring Boot | PostgreSQL | JUnit 5</text>
+  <rect x="1040" y="12" width="130" height="28" rx="14" fill="#10b981" opacity="0.2"/>
+  <text x="1060" y="31" fill="#34d399" font-size="12" font-weight="600">● REST API v1</text>
+
+  <!-- Left: Layered Architecture Diagram -->
+  <g transform="translate(40, 80)">
+    <rect x="0" y="0" width="540" height="520" rx="12" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="540" height="44" rx="12" fill="#172338"/>
+    <text x="20" y="28" fill="#38bdf8" font-size="14" font-weight="700">ARQUITETURA EM CAMADAS (SPRING BOOT REST API)</text>
+
+    <!-- Layer 1: Controller -->
+    <g transform="translate(30, 70)">
+      <rect x="0" y="0" width="480" height="75" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+      <text x="20" y="28" fill="#38bdf8" font-size="13" font-weight="700">CAMADA CONTROLLER (REST API / HTTP)</text>
+      <text x="20" y="50" fill="#94a3b8" font-size="11" font-family="monospace">UsuarioController • LivroController • EmprestimoController</text>
+      <text x="20" y="66" fill="#64748b" font-size="11">Validação de payload via Bean Validation e Tratamento Global de Exceções (@ControllerAdvice)</text>
+    </g>
+
+    <!-- Arrow down -->
+    <path d="M270,150 L270,175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Layer 2: Service -->
+    <g transform="translate(30, 180)">
+      <rect x="0" y="0" width="480" height="75" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+      <text x="20" y="28" fill="#10b981" font-size="13" font-weight="700">CAMADA DE SERVIÇO (BUSINESS DOMAIN)</text>
+      <text x="20" y="50" fill="#94a3b8" font-size="11" font-family="monospace">UsuarioService • LivroService • EmprestimoService</text>
+      <text x="20" y="66" fill="#64748b" font-size="11">Regras de empréstimo, verificação de disponibilidade, prazos de devolução e multas</text>
+    </g>
+
+    <!-- Layer 3: Repository -->
+    <g transform="translate(30, 290)">
+      <rect x="0" y="0" width="480" height="75" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+      <text x="20" y="28" fill="#f59e0b" font-size="13" font-weight="700">CAMADA DE DADOS (SPRING DATA JPA / HIBERNATE)</text>
+      <text x="20" y="50" fill="#94a3b8" font-size="11" font-family="monospace">UsuarioRepository • LivroRepository • EmprestimoRepository</text>
+      <text x="20" y="66" fill="#64748b" font-size="11">Mapeamento Objeto-Relacional ORM com consultas customizadas JPQL e Criteria API</text>
+    </g>
+
+    <!-- Layer 4: Database -->
+    <g transform="translate(30, 400)">
+      <rect x="0" y="0" width="480" height="65" rx="8" fill="#172033" stroke="#60a5fa" stroke-width="1"/>
+      <text x="20" y="28" fill="#60a5fa" font-size="13" font-weight="700">BANCO DE DADOS RELACIONAL (POSTGRESQL)</text>
+      <text x="20" y="48" fill="#94a3b8" font-size="11" font-family="monospace">Schema relacional normalizado: tb_usuarios, tb_livros, tb_emprestimos</text>
+    </g>
+  </g>
+
+  <!-- Right: Test Suite & Endpoints -->
+  <g transform="translate(620, 80)">
+    <rect x="0" y="0" width="540" height="520" rx="12" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="540" height="44" rx="12" fill="#172338"/>
+    <text x="20" y="28" fill="#10b981" font-size="14" font-weight="700">ENDPOINTS REST &amp; COBERTURA DE TESTES</text>
+
+    <!-- Endpoints List -->
+    <g transform="translate(25, 65)">
+      <rect x="0" y="0" width="490" height="36" rx="6" fill="#1e293b"/>
+      <rect x="8" y="7" width="50" height="22" rx="4" fill="#0284c7"/>
+      <text x="22" y="22" fill="#fff" font-size="10" font-weight="700">POST</text>
+      <text x="68" y="23" fill="#f8fafc" font-size="12" font-family="monospace">/api/v1/usuarios</text>
+      <text x="340" y="23" fill="#94a3b8" font-size="11">Cadastro de usuário</text>
+
+      <rect x="0" y="44" width="490" height="36" rx="6" fill="#1e293b"/>
+      <rect x="8" y="51" width="50" height="22" rx="4" fill="#059669"/>
+      <text x="24" y="66" fill="#fff" font-size="10" font-weight="700">GET</text>
+      <text x="68" y="67" fill="#f8fafc" font-size="12" font-family="monospace">/api/v1/livros</text>
+      <text x="340" y="67" fill="#94a3b8" font-size="11">Consulta de acervo</text>
+
+      <rect x="0" y="88" width="490" height="36" rx="6" fill="#1e293b"/>
+      <rect x="8" y="95" width="50" height="22" rx="4" fill="#0284c7"/>
+      <text x="22" y="110" fill="#fff" font-size="10" font-weight="700">POST</text>
+      <text x="68" y="111" fill="#f8fafc" font-size="12" font-family="monospace">/api/v1/emprestimos</text>
+      <text x="340" y="111" fill="#94a3b8" font-size="11">Registrar empréstimo</text>
+
+      <rect x="0" y="132" width="490" height="36" rx="6" fill="#1e293b"/>
+      <rect x="8" y="139" width="50" height="22" rx="4" fill="#d97706"/>
+      <text x="24" y="154" fill="#fff" font-size="10" font-weight="700">PUT</text>
+      <text x="68" y="155" fill="#f8fafc" font-size="12" font-family="monospace">/api/v1/emprestimos/{id}/devolver</text>
+    </g>
+
+    <!-- Test Suite Card -->
+    <g transform="translate(25, 255)">
+      <rect x="0" y="0" width="490" height="175" rx="8" fill="#131c2e" stroke="#334155"/>
+      <text x="16" y="26" fill="#f8fafc" font-size="12" font-weight="700">SUÍTE DE TESTES AUTOMATIZADOS (JUNIT 5 &amp; MOCKITO)</text>
+      
+      <text x="16" y="54" fill="#34d399" font-size="12">✓ UsuarioServiceTest — Validações de e-mail e regras de duplicação</text>
+      <text x="16" y="78" fill="#34d399" font-size="12">✓ LivroServiceTest — Controle de exemplares e baixa de acervo</text>
+      <text x="16" y="102" fill="#34d399" font-size="12">✓ EmprestimoServiceTest — Limite de livros e cálculo de atraso</text>
+      <text x="16" y="126" fill="#34d399" font-size="12">✓ ControllerMockMvcTest — Validação de DTOs e códigos HTTP (200/201/400/404)</text>
+
+      <rect x="16" y="140" width="458" height="24" rx="4" fill="#059669" opacity="0.2"/>
+      <text x="24" y="156" fill="#10b981" font-size="11" font-weight="600">Status do Pipeline: 100% de Sucesso nos Testes de Unidade e Integração</text>
+    </g>
+
+    <!-- Tech specs -->
+    <rect x="25" y="460" width="490" height="40" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="40" y="485" fill="#38bdf8" font-size="12" font-weight="600">☕ Java 17 LTS • Spring Boot • Spring Data JPA • Hibernate • PostgreSQL</text>
+  </g>
+
+  <!-- Bottom Bar -->
+  <g transform="translate(40, 625)">
+    <rect x="0" y="0" width="1120" height="95" rx="10" fill="#0d1424" stroke="#1e293b"/>
+    <text x="24" y="32" fill="#94a3b8" font-size="12" font-weight="700">DESTAQUES DE ENGENHARIA:</text>
+    <text x="24" y="60" fill="#cbd5e1" font-size="13">Separação estrita de responsabilidades • DTOs imutáveis com Records do Java • Tratamento padronizado de exceções com RFC 7807 • Testes com Mockito e MockMvc</text>
+  </g>
+</svg>

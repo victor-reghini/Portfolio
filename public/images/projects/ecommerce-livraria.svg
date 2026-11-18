@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" style="background:#090d16; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131c2e"/>
+      <stop offset="100%" stop-color="#0d1424"/>
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Window Header -->
+  <rect x="0" y="0" width="1200" height="52" fill="#0c101c"/>
+  <circle cx="32" cy="26" r="6" fill="#ef4444"/>
+  <circle cx="52" cy="26" r="6" fill="#f59e0b"/>
+  <circle cx="72" cy="26" r="6" fill="#10b981"/>
+  <rect x="110" y="12" width="700" height="28" rx="6" fill="#172033"/>
+  <text x="130" y="31" fill="#94a3b8" font-size="13" font-family="monospace">https://livraria-enterprise.local • Java 21 LTS | Loom | Spring Boot 3.3.5 | PostgreSQL RLS | Next.js 15</text>
+  <rect x="1040" y="12" width="130" height="28" rx="14" fill="#0284c7" opacity="0.2"/>
+  <text x="1060" y="31" fill="#38bdf8" font-size="12" font-weight="600">● MULTI-TENANT</text>
+
+  <!-- Main 3 Pillars Grid -->
+  <!-- Pillar 1: Backoffice Admin -->
+  <g transform="translate(30, 80)">
+    <rect x="0" y="0" width="360" height="520" rx="12" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="360" height="44" rx="12" fill="#172338"/>
+    <text x="20" y="28" fill="#38bdf8" font-size="14" font-weight="700">PAINEL ADMINISTRATIVO (BACKOFFICE)</text>
+    
+    <!-- Stats card 1 -->
+    <rect x="20" y="64" width="150" height="72" rx="8" fill="#1e293b"/>
+    <text x="32" y="88" fill="#94a3b8" font-size="11">ISOLAMENTO RLS</text>
+    <text x="32" y="116" fill="#10b981" font-size="16" font-weight="700">FORCE RLS ON</text>
+
+    <!-- Stats card 2 -->
+    <rect x="190" y="64" width="150" height="72" rx="8" fill="#1e293b"/>
+    <text x="202" y="88" fill="#94a3b8" font-size="11">VIRTUAL THREADS</text>
+    <text x="202" y="116" fill="#38bdf8" font-size="16" font-weight="700">Loom Active</text>
+
+    <!-- Menu / features list -->
+    <g transform="translate(20, 160)">
+      <rect x="0" y="0" width="320" height="36" rx="6" fill="#1e293b"/>
+      <text x="16" y="23" fill="#f8fafc" font-size="13">📦 Catálogo Pai &amp; Variações SKU (ISBN-13)</text>
+      
+      <rect x="0" y="46" width="320" height="36" rx="6" fill="#172033"/>
+      <text x="16" y="69" fill="#cbd5e1" font-size="13">🎪 Gestão de Feiras &amp; Romaneio de Estoque</text>
+
+      <rect x="0" y="92" width="320" height="36" rx="6" fill="#172033"/>
+      <text x="16" y="115" fill="#cbd5e1" font-size="13">⚖️ Orçamentos B2B com Trava Inadimplência</text>
+
+      <rect x="0" y="138" width="320" height="36" rx="6" fill="#172033"/>
+      <text x="16" y="161" fill="#cbd5e1" font-size="13">🧾 Homologação SEFAZ (NF-e 55 &amp; NFC-e 65)</text>
+
+      <rect x="0" y="184" width="320" height="36" rx="6" fill="#172033"/>
+      <text x="16" y="207" fill="#cbd5e1" font-size="13">🔒 Auditoria com Mascaramento LGPD</text>
+
+      <rect x="0" y="230" width="320" height="36" rx="6" fill="#172033"/>
+      <text x="16" y="253" fill="#cbd5e1" font-size="13">📊 Métricas Prometheus + Micrometer</text>
+    </g>
+
+    <!-- Bottom security tag -->
+    <rect x="20" y="460" width="320" height="40" rx="6" fill="#059669" opacity="0.15" stroke="#10b981" stroke-width="1"/>
+    <text x="40" y="485" fill="#34d399" font-size="12" font-weight="600">✓ 209 Testes Unitários e de Integração Aprovados</text>
+  </g>
+
+  <!-- Pillar 2: E-Commerce Storefront -->
+  <g transform="translate(420, 80)">
+    <rect x="0" y="0" width="360" height="520" rx="12" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="360" height="44" rx="12" fill="#172338"/>
+    <text x="20" y="28" fill="#f59e0b" font-size="14" font-weight="700">LOJA VIRTUAL PÚBLICA (HEADLESS SSR)</text>
+
+    <!-- Search Bar -->
+    <rect x="20" y="64" width="320" height="36" rx="18" fill="#1e293b" stroke="#334155"/>
+    <text x="38" y="87" fill="#64748b" font-size="12">🔍 Buscar títulos, autores, ISBN ou editoras...</text>
+
+    <!-- Book Grid Cards -->
+    <g transform="translate(20, 120)">
+      <rect x="0" y="0" width="150" height="170" rx="8" fill="#1e293b" stroke="#334155"/>
+      <rect x="12" y="12" width="126" height="75" rx="4" fill="#24324a"/>
+      <text x="75" y="54" fill="#94a3b8" font-size="11" text-anchor="middle">Clean Architecture</text>
+      <text x="12" y="106" fill="#f8fafc" font-size="12" font-weight="600">Robert C. Martin</text>
+      <text x="12" y="124" fill="#10b981" font-size="14" font-weight="700">R$ 89,90</text>
+      <rect x="12" y="136" width="126" height="22" rx="4" fill="#0284c7"/>
+      <text x="75" y="151" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">Comprar Agora</text>
+
+      <rect x="170" y="0" width="150" height="170" rx="8" fill="#1e293b" stroke="#334155"/>
+      <rect x="182" y="12" width="126" height="75" rx="4" fill="#24324a"/>
+      <text x="245" y="54" fill="#94a3b8" font-size="11" text-anchor="middle">Designing Data-Intensive</text>
+      <text x="182" y="106" fill="#f8fafc" font-size="12" font-weight="600">Martin Kleppmann</text>
+      <text x="182" y="124" fill="#10b981" font-size="14" font-weight="700">R$ 134,00</text>
+      <rect x="182" y="136" width="126" height="22" rx="4" fill="#0284c7"/>
+      <text x="245" y="151" fill="#ffffff" font-size="11" font-weight="600" text-anchor="middle">Comprar Agora</text>
+    </g>
+
+    <!-- Checkout Features -->
+    <g transform="translate(20, 310)">
+      <rect x="0" y="0" width="320" height="130" rx="8" fill="#172033" stroke="#1e293b"/>
+      <text x="16" y="26" fill="#f8fafc" font-size="12" font-weight="700">CHECKOUT TRANSPARENTE PAGAR.ME V5</text>
+      <text x="16" y="50" fill="#94a3b8" font-size="11">⚡ PIX Dinâmico com Webhook Instantâneo</text>
+      <text x="16" y="72" fill="#94a3b8" font-size="11">💳 Cartão de Crédito com Validação Luhn</text>
+      <text x="16" y="94" fill="#94a3b8" font-size="11">📄 Boleto Bancário com Linha Digitável</text>
+      <text x="16" y="116" fill="#94a3b8" font-size="11">🚚 Cálculo Multi-Transportadora (Correios/SEDEX)</text>
+    </g>
+
+    <rect x="20" y="460" width="320" height="40" rx="6" fill="#d97706" opacity="0.15" stroke="#f59e0b" stroke-width="1"/>
+    <text x="40" y="485" fill="#fbbf24" font-size="12" font-weight="600">⚡ SSR &amp; SEO Nativo com Next.js 15 + React 19</text>
+  </g>
+
+  <!-- Pillar 3: Mobile PWA POS -->
+  <g transform="translate(810, 80)">
+    <rect x="0" y="0" width="360" height="520" rx="12" fill="url(#cardGrad)" stroke="#1e293b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="360" height="44" rx="12" fill="#172338"/>
+    <text x="20" y="28" fill="#10b981" font-size="14" font-weight="700">PDV BALCÃO &amp; FEIRAS (OFFLINE-FIRST PWA)</text>
+
+    <!-- Shift status -->
+    <rect x="20" y="64" width="320" height="48" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+    <circle cx="38" cy="88" r="6" fill="#10b981"/>
+    <text x="54" y="84" fill="#f8fafc" font-size="12" font-weight="600">Turno de Caixa Aberto #1042</text>
+    <text x="54" y="100" fill="#94a3b8" font-size="11">Fundo de Troco: R$ 250,00 • Operador Ativo</text>
+
+    <!-- POS Screen Simulator -->
+    <g transform="translate(20, 126)">
+      <rect x="0" y="0" width="320" height="170" rx="8" fill="#0c1424" stroke="#1e293b"/>
+      <!-- Barcode Scanner -->
+      <rect x="16" y="16" width="288" height="36" rx="6" fill="#1e293b"/>
+      <text x="30" y="39" fill="#38bdf8" font-size="12" font-family="monospace">[📷 SCANNER / LASER USB] 9788576082675</text>
+      
+      <!-- Cart items -->
+      <text x="16" y="76" fill="#cbd5e1" font-size="12">1x Refactoring (Martin Fowler)</text>
+      <text x="250" y="76" fill="#10b981" font-size="12" font-weight="700">R$ 115,00</text>
+      
+      <text x="16" y="100" fill="#cbd5e1" font-size="12">1x Domain-Driven Design (Evans)</text>
+      <text x="250" y="100" fill="#10b981" font-size="12" font-weight="700">R$ 142,00</text>
+
+      <line x1="16" y1="116" x2="304" y2="116" stroke="#334155" stroke-width="1"/>
+      <text x="16" y="140" fill="#94a3b8" font-size="13">TOTAL:</text>
+      <text x="230" y="142" fill="#38bdf8" font-size="18" font-weight="800">R$ 257,00</text>
+    </g>
+
+    <!-- Offline Resilience details -->
+    <g transform="translate(20, 310)">
+      <rect x="0" y="0" width="320" height="130" rx="8" fill="#172033" stroke="#1e293b"/>
+      <text x="16" y="26" fill="#f8fafc" font-size="12" font-weight="700">RESILIÊNCIA OFFLINE-FIRST (DEXIE / INDEXEDDB)</text>
+      <text x="16" y="50" fill="#94a3b8" font-size="11">🔌 Vendas gravadas com UUID v4 idempotente</text>
+      <text x="16" y="72" fill="#94a3b8" font-size="11">🔄 Sincronização Delta ao restabelecer rede</text>
+      <text x="16" y="94" fill="#94a3b8" font-size="11">🖨️ Impressão Térmica Direta ESC/POS</text>
+      <text x="16" y="116" fill="#94a3b8" font-size="11">📑 Contingência Offline NFC-e com Hash SEFAZ</text>
+    </g>
+
+    <rect x="20" y="460" width="320" height="40" rx="6" fill="#0284c7" opacity="0.15" stroke="#38bdf8" stroke-width="1"/>
+    <text x="40" y="485" fill="#38bdf8" font-size="12" font-weight="600">📱 PWA Instalável no Celular, Tablet e Desktop</text>
+  </g>
+
+  <!-- Bottom Global Architecture Stack Ribbon -->
+  <g transform="translate(30, 625)">
+    <rect x="0" y="0" width="1140" height="95" rx="10" fill="#0d1424" stroke="#1e293b"/>
+    <text x="24" y="32" fill="#94a3b8" font-size="12" font-weight="700">STACK TECNOLÓGICO DA PLATAFORMA:</text>
+    
+    <g transform="translate(24, 46)">
+      <rect x="0" y="0" width="110" height="32" rx="6" fill="#1e293b"/>
+      <text x="14" y="20" fill="#f97316" font-size="12" font-weight="700">☕ Java 21 LTS</text>
+
+      <rect x="122" y="0" width="130" height="32" rx="6" fill="#1e293b"/>
+      <text x="134" y="20" fill="#22c55e" font-size="12" font-weight="700">🍃 Spring Boot 3.3</text>
+
+      <rect x="264" y="0" width="150" height="32" rx="6" fill="#1e293b"/>
+      <text x="276" y="20" fill="#38bdf8" font-size="12" font-weight="700">🧵 Loom Virtual Threads</text>
+
+      <rect x="426" y="0" width="150" height="32" rx="6" fill="#1e293b"/>
+      <text x="438" y="20" fill="#60a5fa" font-size="12" font-weight="700">🐘 PostgreSQL RLS</text>
+
+      <rect x="588" y="0" width="130" height="32" rx="6" fill="#1e293b"/>
+      <text x="600" y="20" fill="#f8fafc" font-size="12" font-weight="700">▲ Next.js 15 SSR</text>
+
+      <rect x="730" y="0" width="110" height="32" rx="6" fill="#1e293b"/>
+      <text x="742" y="20" fill="#61dafb" font-size="12" font-weight="700">⚛ React 19</text>
+
+      <rect x="852" y="0" width="110" height="32" rx="6" fill="#1e293b"/>
+      <text x="864" y="20" fill="#ef4444" font-size="12" font-weight="700">🔴 Redis Cache</text>
+
+      <rect x="974" y="0" width="110" height="32" rx="6" fill="#1e293b"/>
+      <text x="986" y="20" fill="#0284c7" font-size="12" font-weight="700">🐳 Docker Comp.</text>
+    </g>
+  </g>
+</svg>
