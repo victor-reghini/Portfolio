@@ -46,6 +46,9 @@ export const translations: Record<Language, {
     modalClose: string;
     architectureOverview: string;
     keySolutions: string;
+    labelTechnical: string;
+    labelGallery: string;
+    screenshotsCount: string;
   };
   articles: {
     sectionTitle: string;
@@ -145,6 +148,9 @@ export const translations: Record<Language, {
       modalClose: 'Fechar',
       architectureOverview: 'Visão Geral da Arquitetura',
       keySolutions: 'Principais Recursos & Resiliência',
+      labelTechnical: 'Visão técnica',
+      labelGallery: 'Galeria de telas',
+      screenshotsCount: 'prints',
     },
     articles: {
       sectionTitle: 'Artigos & Ensaios Técnicos',
@@ -244,6 +250,9 @@ export const translations: Record<Language, {
       modalClose: 'Close',
       architectureOverview: 'Architecture Overview',
       keySolutions: 'Core Capabilities & Resilience',
+      labelTechnical: 'Technical overview',
+      labelGallery: 'Screenshot gallery',
+      screenshotsCount: 'screenshots',
     },
     articles: {
       sectionTitle: 'Technical Articles & Essays',
@@ -343,6 +352,9 @@ export const translations: Record<Language, {
       modalClose: 'Cerrar',
       architectureOverview: 'Visión General de la Arquitectura',
       keySolutions: 'Capacidades Clave y Resiliencia',
+      labelTechnical: 'Visión técnica',
+      labelGallery: 'Galería de pantallas',
+      screenshotsCount: 'capturas',
     },
     articles: {
       sectionTitle: 'Artículos y Ensayos Técnicos',
@@ -442,6 +454,9 @@ export const translations: Record<Language, {
       modalClose: 'Chiudi',
       architectureOverview: 'Panoramica dell\'Architettura',
       keySolutions: 'Funzionalità Chiave e Resilienza',
+      labelTechnical: 'Panoramica tecnica',
+      labelGallery: 'Galleria di schermate',
+      screenshotsCount: 'schermate',
     },
     articles: {
       sectionTitle: 'Articoli Tecnici e Saggi',
@@ -541,6 +556,9 @@ export const translations: Record<Language, {
       modalClose: 'Fermer',
       architectureOverview: 'Vue d’Ensemble de l’Architecture',
       keySolutions: 'Fonctionnalités Clés & Résilience',
+      labelTechnical: 'Vue technique',
+      labelGallery: 'Galerie de captures',
+      screenshotsCount: 'captures',
     },
     articles: {
       sectionTitle: 'Articles & Essais Techniques',

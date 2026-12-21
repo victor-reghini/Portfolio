@@ -128,6 +128,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/img:scale-[1.02]"
                   loading="lazy"
                 />
+                {project.screenshots && project.screenshots.length > 1 && (
+                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-mono bg-zinc-900/85 text-zinc-100 border border-zinc-700 backdrop-blur-sm">
+                    {project.screenshots.length} {t.projects.screenshotsCount}
+                  </span>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-4">
                   <span className="text-xs font-mono text-white bg-zinc-900/90 backdrop-blur-sm px-3 py-1.5 rounded-md border border-zinc-700 flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5 text-sky-400" />
