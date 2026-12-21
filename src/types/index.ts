@@ -1,5 +1,10 @@
 export type Language = 'pt' | 'en' | 'es' | 'it' | 'fr';
 
+export interface ProjectScreenshot {
+  src: string;
+  caption: Record<Language, string>;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -14,6 +19,7 @@ export interface Project {
   targetAudience: Record<Language, string>;
   engineeringHighlights: Record<Language, string[]>;
   architectureDescription?: Record<Language, string>;
+  screenshots?: ProjectScreenshot[];
   updatedAt?: string;
 }
 

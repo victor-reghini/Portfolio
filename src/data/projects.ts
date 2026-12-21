@@ -1,6 +1,8 @@
 import type { Project } from '../types';
+import { extraProjects } from './projects.extra';
+import { projectEnrichment } from './projectEnrichment';
 
-export const projects: Project[] = [
+const baseProjects: Project[] = [
   {
     id: 'ecommerce-livraria',
     title: 'Plataforma de E-commerce, PDV & Gestão Multi-Tenant',
@@ -630,4 +632,10 @@ export const projects: Project[] = [
     },
     updatedAt: '2026-10-30',
   },
+];
+
+/** Projetos originais enriquecidos com galeria e visão técnica, seguidos dos projetos adicionados. */
+export const projects: Project[] = [
+  ...baseProjects.map((project) => ({ ...project, ...projectEnrichment[project.id] })),
+  ...extraProjects,
 ];

@@ -1,14 +1,79 @@
-import React from 'react';
-import type { Project } from '../types';
+import React, { useEffect, useState } from 'react';
+import type { Project, Language } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
-import { X, ExternalLink, CheckCircle2, Users, Layers, Calendar, Cpu } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Users, Layers, Calendar, Cpu, Images, ChevronLeft, ChevronRight, Wrench } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
+
+interface GalleryProps {
+  project: Project;
+  language: Language;
+  label: string;
+}
+
+/** Imagem principal com legenda e miniaturas; sem screenshots, mostra apenas a imagem de capa. */
+const ProjectGallery: React.FC<GalleryProps> = ({ project, language, label }) => {
+  const shots = project.screenshots && project.screenshots.length > 0
+    ? project.screenshots
+    : [{ src: project.image, caption: null }];
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => setIndex(0), [project.id]);
+
+  const current = shots[Math.min(index, shots.length - 1)] ?? shots[0]!;
+  const caption = current.caption ? current.caption[language] : null;
+  const go = (delta: number) => setIndex((i) => (i + delta + shots.length) % shots.length);
+
+  return (
+    <div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-inner">
+      <div className="px-4 py-2 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between gap-2 text-xs font-mono text-zinc-400">
+        <span className="flex items-center gap-2 min-w-0">
+          <Images className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <span className="truncate">{caption ?? label}</span>
+        </span>
+        {shots.length > 1 && (
+          <span className="flex items-center gap-1 shrink-0">
+            <button onClick={() => go(-1)} className="p-1 rounded hover:bg-zinc-800 hover:text-zinc-100" aria-label="Anterior">
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span>{index + 1}/{shots.length}</span>
+            <button onClick={() => go(1)} className="p-1 rounded hover:bg-zinc-800 hover:text-zinc-100" aria-label="Próximo">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </span>
+        )}
+      </div>
+      <img
+        key={current.src}
+        src={current.src}
+        alt={caption ?? project.title}
+        className="w-full h-auto object-contain max-h-[420px]"
+      />
+      {shots.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto p-2 bg-zinc-900 border-t border-zinc-800">
+          {shots.map((shot, i) => (
+            <button
+              key={shot.src}
+              onClick={() => setIndex(i)}
+              className={`shrink-0 w-24 sm:w-28 aspect-video rounded-md overflow-hidden border-2 transition-colors ${
+                i === index ? 'border-sky-500' : 'border-transparent opacity-70 hover:opacity-100'
+              }`}
+              aria-label={shot.caption ? shot.caption[language] : `${i + 1}`}
+              aria-current={i === index}
+            >
+              <img src={shot.src} alt="" className="w-full h-full object-cover object-top" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const { language } = useLanguage();
@@ -69,18 +134,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </p>
           </div>
 
-          {/* Screenshot Print Display */}
-          <div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 shadow-inner">
-            <div className="px-4 py-2 bg-zinc-900 border-b border-zinc-800 flex items-center gap-2 text-xs font-mono text-zinc-400">
-              <span className="text-emerald-400 font-bold">●</span>
-              <span>print_da_aplicacao_{project.id}.png</span>
-            </div>
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-auto object-contain max-h-[500px]"
-            />
-          </div>
+          {/* Galeria de prints */}
+          <ProjectGallery project={project} language={language} label={t.projects.labelGallery} />
 
           {/* Action Links */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -131,6 +186,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               </p>
             </div>
           </div>
+
+          {/* Visão técnica */}
+          {project.architectureDescription && (
+            <div className="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/40 space-y-2">
+              <div className="flex items-center gap-2 font-semibold text-sm text-zinc-900 dark:text-zinc-100">
+                <Wrench className="w-4 h-4 text-violet-500" />
+                <span>{t.projects.labelTechnical}</span>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                {project.architectureDescription[language]}
+              </p>
+            </div>
+          )}
 
           {/* Engineering Highlights */}
           <div className="space-y-3">
