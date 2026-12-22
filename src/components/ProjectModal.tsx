@@ -60,6 +60,7 @@ const ProjectGallery: React.FC<GalleryProps> = ({ project, language, label }) =>
             <button
               key={shot.src}
               onClick={() => setIndex(i)}
+              ref={i === index ? (el) => el?.scrollIntoView({ inline: 'nearest', block: 'nearest' }) : undefined}
               className={`shrink-0 w-24 sm:w-28 aspect-video rounded-md overflow-hidden border-2 transition-colors ${
                 i === index ? 'border-sky-500' : 'border-transparent opacity-70 hover:opacity-100'
               }`}
