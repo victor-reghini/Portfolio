@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { ExternalLink, Info, Layers, Users, Sparkles, Calendar } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import { Carousel } from './Carousel';
 
 interface ProjectsSectionProps {
   onSelectProject: (project: Project) => void;
@@ -84,12 +85,17 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Projects carousel */}
+        <Carousel
+          resetKey={filter}
+          label={t.projects.carouselLabel}
+          previousLabel={t.projects.carouselPrevious}
+          nextLabel={t.projects.carouselNext}
+        >
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="group flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-sm hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200"
+              className="group flex flex-col w-full rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-sm hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-200"
             >
               {/* Card Browser Window Header */}
               <div className="px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-between">
@@ -233,7 +239,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
               </div>
             </div>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

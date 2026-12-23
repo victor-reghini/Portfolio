@@ -636,6 +636,10 @@ const baseProjects: Project[] = [
 
 /** Projetos originais enriquecidos com galeria e visão técnica, seguidos dos projetos adicionados. */
 export const projects: Project[] = [
-  ...baseProjects.map((project) => ({ ...project, ...projectEnrichment[project.id] })),
+  ...baseProjects.map((project) => {
+    const enrichment = projectEnrichment[project.id];
+    // Projetos com galeria usam o primeiro print como capa do card.
+    return { ...project, ...enrichment, image: enrichment?.image ?? enrichment?.screenshots?.[0]?.src ?? project.image };
+  }),
   ...extraProjects,
 ];

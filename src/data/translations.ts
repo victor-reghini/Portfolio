@@ -29,6 +29,9 @@ export const translations: Record<Language, {
     };
   };
   projects: {
+    carouselLabel: string;
+    carouselPrevious: string;
+    carouselNext: string;
     sectionTitle: string;
     sectionSubtitle: string;
     filterAll: string;
@@ -51,6 +54,9 @@ export const translations: Record<Language, {
     screenshotsCount: string;
   };
   articles: {
+    carouselLabel: string;
+    carouselPrevious: string;
+    carouselNext: string;
     sectionTitle: string;
     sectionSubtitle: string;
     filterAll: string;
@@ -127,10 +133,13 @@ export const translations: Record<Language, {
         experience: { value: '5+ anos', label: 'Engenharia de Software' },
         repositories: { value: '33+', label: 'Repositórios no GitHub' },
         enterpriseScale: { value: 'UEM & AnyMarket', label: 'Sistemas Críticos' },
-        languages: { value: '5 Idiomas', label: 'Portfólio Multilíngue' },
+        languages: { value: '2 Idiomas', label: 'Português e Inglês' },
       },
     },
     projects: {
+      carouselLabel: 'Carrossel de projetos',
+      carouselPrevious: 'Anterior',
+      carouselNext: 'Próximo',
       sectionTitle: 'Projetos Recentes & Arquiteturas',
       sectionSubtitle: 'Soluções desenvolvidas a partir de problemas reais, com foco em resiliência, Clean Architecture, dados públicos e isolamento multi-tenant.',
       filterAll: 'Todos os Projetos',
@@ -153,6 +162,9 @@ export const translations: Record<Language, {
       screenshotsCount: 'prints',
     },
     articles: {
+      carouselLabel: 'Carrossel de artigos',
+      carouselPrevious: 'Anterior',
+      carouselNext: 'Próximo',
       sectionTitle: 'Artigos & Ensaios Técnicos',
       sectionSubtitle: 'Compartilhando aprendizados práticos sobre engenharia de software corporativa, arquitetura limpa, concorrência e bancos de dados.',
       filterAll: 'Todos os Tópicos',
@@ -229,10 +241,13 @@ export const translations: Record<Language, {
         experience: { value: '5+ years', label: 'Software Engineering' },
         repositories: { value: '33+', label: 'GitHub Repositories' },
         enterpriseScale: { value: 'UEM & AnyMarket', label: 'Critical Systems' },
-        languages: { value: '5 Languages', label: 'Multilingual Portfolio' },
+        languages: { value: '2 Languages', label: 'Portuguese and English' },
       },
     },
     projects: {
+      carouselLabel: 'Projects carousel',
+      carouselPrevious: 'Previous',
+      carouselNext: 'Next',
       sectionTitle: 'Recent Projects & Architecture',
       sectionSubtitle: 'Real-world software solutions focused on resilience, Clean Architecture, open data analysis, and multi-tenant isolation.',
       filterAll: 'All Projects',
@@ -255,6 +270,9 @@ export const translations: Record<Language, {
       screenshotsCount: 'screenshots',
     },
     articles: {
+      carouselLabel: 'Articles carousel',
+      carouselPrevious: 'Previous',
+      carouselNext: 'Next',
       sectionTitle: 'Technical Articles & Essays',
       sectionSubtitle: 'Sharing hands-on learnings in enterprise software engineering, clean architecture, concurrency, and database reliability.',
       filterAll: 'All Topics',
@@ -331,10 +349,13 @@ export const translations: Record<Language, {
         experience: { value: '5+ años', label: 'Ingeniería de Software' },
         repositories: { value: '33+', label: 'Repositorios en GitHub' },
         enterpriseScale: { value: 'UEM y AnyMarket', label: 'Sistemas Críticos' },
-        languages: { value: '5 Idiomas', label: 'Portafolio Multilingüe' },
+        languages: { value: '2 Idiomas', label: 'Portugués e inglés' },
       },
     },
     projects: {
+      carouselLabel: 'Carrusel de proyectos',
+      carouselPrevious: 'Anterior',
+      carouselNext: 'Siguiente',
       sectionTitle: 'Proyectos Recientes y Arquitectura',
       sectionSubtitle: 'Soluciones creadas a partir de problemas reales, con foco en resiliencia, Clean Architecture, análisis de datos y multi-tenant.',
       filterAll: 'Todos los Proyectos',
@@ -357,6 +378,9 @@ export const translations: Record<Language, {
       screenshotsCount: 'capturas',
     },
     articles: {
+      carouselLabel: 'Carrusel de artículos',
+      carouselPrevious: 'Anterior',
+      carouselNext: 'Siguiente',
       sectionTitle: 'Artículos y Ensayos Técnicos',
       sectionSubtitle: 'Compartiendo aprendizajes prácticos sobre ingeniería de software corporativa, arquitectura limpia, concurrencia y bases de datos.',
       filterAll: 'Todos los Temas',
@@ -433,10 +457,13 @@ export const translations: Record<Language, {
         experience: { value: '5+ anni', label: 'Ingegneria del Software' },
         repositories: { value: '33+', label: 'Repository GitHub' },
         enterpriseScale: { value: 'UEM e AnyMarket', label: 'Sistemi Critici' },
-        languages: { value: '5 Lingue', label: 'Portfolio Multilingue' },
+        languages: { value: '2 Lingue', label: 'Portoghese e inglese' },
       },
     },
     projects: {
+      carouselLabel: 'Carosello dei progetti',
+      carouselPrevious: 'Precedente',
+      carouselNext: 'Successivo',
       sectionTitle: 'Progetti Recenti e Architettura',
       sectionSubtitle: 'Soluzioni concrete incentrate su resilienza, Clean Architecture, analisi di dati aperti e isolamento multi-tenant.',
       filterAll: 'Tutti i Progetti',
@@ -459,6 +486,9 @@ export const translations: Record<Language, {
       screenshotsCount: 'schermate',
     },
     articles: {
+      carouselLabel: 'Carosello degli articoli',
+      carouselPrevious: 'Precedente',
+      carouselNext: 'Successivo',
       sectionTitle: 'Articoli Tecnici e Saggi',
       sectionSubtitle: 'Condividere lezioni pratiche su ingegneria del software aziendale, architettura pulita, concorrenza e database.',
       filterAll: 'Tutti gli Argomenti',
@@ -535,10 +565,13 @@ export const translations: Record<Language, {
         experience: { value: '5+ ans', label: 'Génie Logiciel' },
         repositories: { value: '33+', label: 'Dépôts sur GitHub' },
         enterpriseScale: { value: 'UEM & AnyMarket', label: 'Systèmes Critiques' },
-        languages: { value: '5 Langues', label: 'Portfolio Multilingue' },
+        languages: { value: '2 Langues', label: 'Portugais et anglais' },
       },
     },
     projects: {
+      carouselLabel: 'Carrousel de projets',
+      carouselPrevious: 'Précédent',
+      carouselNext: 'Suivant',
       sectionTitle: 'Projets Récents & Architecture',
       sectionSubtitle: 'Des solutions issues de problèmes réels, axées sur la résilience, la Clean Architecture, les données ouvertes et le multi-tenant.',
       filterAll: 'Tous les Projets',
@@ -561,6 +594,9 @@ export const translations: Record<Language, {
       screenshotsCount: 'captures',
     },
     articles: {
+      carouselLabel: 'Carrousel d’articles',
+      carouselPrevious: 'Précédent',
+      carouselNext: 'Suivant',
       sectionTitle: 'Articles & Essais Techniques',
       sectionSubtitle: 'Partage d’apprentissages pratiques sur le génie logiciel d’entreprise, la Clean Architecture, la concurrence et les bases de données.',
       filterAll: 'Tous les Thèmes',

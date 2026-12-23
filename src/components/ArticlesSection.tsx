@@ -3,6 +3,7 @@ import type { Article } from '../types';
 import { articles } from '../data/articles';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
+import { Carousel } from './Carousel';
 import { BookOpen, Clock, Calendar, ArrowRight, Sparkles, FileText, PlusCircle } from 'lucide-react';
 
 interface ArticlesSectionProps {
@@ -76,13 +77,14 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
           ))}
         </div>
 
-        {/* Articles List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Articles: carrossel na home; grade completa na página de artigos */}
+        {isStandalonePage ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredArticles.map((article) => (
             <article
               key={article.id}
               onClick={() => onSelectArticle(article)}
-              className="group flex flex-col justify-between p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+              className="group flex flex-col justify-between w-full p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
             >
               <div className="space-y-4">
                 {/* Meta */}
@@ -128,7 +130,66 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
               </div>
             </article>
           ))}
-        </div>
+          </div>
+        ) : (
+          <Carousel
+            resetKey={selectedTag}
+            label={t.articles.carouselLabel}
+            previousLabel={t.articles.carouselPrevious}
+            nextLabel={t.articles.carouselNext}
+          >
+          {filteredArticles.map((article) => (
+            <article
+              key={article.id}
+              onClick={() => onSelectArticle(article)}
+              className="group flex flex-col justify-between w-full p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-zinc-300 dark:hover:border-zinc-700 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer"
+            >
+              <div className="space-y-4">
+                {/* Meta */}
+                <div className="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                  <span className="flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {article.publishedAt}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" />
+                    {article.readTimeMinutes} {t.articles.readTime}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                  {article.title[language]}
+                </h3>
+
+                {/* Summary */}
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal line-clamp-3">
+                  {article.summary[language]}
+                </p>
+              </div>
+
+              {/* Tags & Read Action */}
+              <div className="pt-6 mt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between">
+                <div className="flex flex-wrap gap-1">
+                  {article.tags.slice(0, 3).map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700/60"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="text-xs font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  <span>{t.articles.readArticle}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </div>
+              </div>
+            </article>
+          ))}
+          </Carousel>
+        )}
       </div>
     </section>
   );

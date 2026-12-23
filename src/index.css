@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Tailwind 4: o modo escuro segue a classe .dark (alternada pelo ThemeContext), e não só a preferência do sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Oculta a barra de rolagem dos carrosséis (a navegação é por botões, pontos e toque). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
