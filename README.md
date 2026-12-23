@@ -192,6 +192,7 @@ O projeto é 100% estático (Single-Page Application) e configurado com caminhos
 1. Conecte o repositório no Netlify.
 2. Comando de build: `npm run build` ou `bun run build`.
 3. Diretório de publicação: `dist`.
+4. O `netlify.toml` libera na varredura de segredos da Netlify só as chaves `VITE_FIREBASE_*` (configuração web pública do Firebase, que fica em `.env.production` e no bundle). Se um deploy falhar com "Secrets scanning found instances of secrets", confira se a variável citada está nessa lista (`SECRETS_SCAN_OMIT_KEYS`); nunca coloque ali chaves privadas.
 
 ### Vercel
 1. Importe o repositório na Vercel.
