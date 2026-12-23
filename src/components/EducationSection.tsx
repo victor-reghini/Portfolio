@@ -1,5 +1,5 @@
 import React from 'react';
-import { education } from '../data/experience';
+import { useContent } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { GraduationCap, Calendar, Languages, Award } from 'lucide-react';
@@ -7,6 +7,7 @@ import { GraduationCap, Calendar, Languages, Award } from 'lucide-react';
 export const EducationSection: React.FC = () => {
   const { language } = useLanguage();
   const t = translations[language];
+  const { education } = useContent();
 
   return (
     <section className="py-16 md:py-20 border-b border-zinc-200 dark:border-zinc-800/80">

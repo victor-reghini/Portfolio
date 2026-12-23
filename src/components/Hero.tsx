@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
+import { useContent } from '../content/ContentContext';
 import { ArrowDown, BookOpen, ExternalLink, Mail, MapPin, Terminal, CheckCircle2 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
@@ -13,6 +14,10 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, onContact }) => {
   const { language } = useLanguage();
   const t = translations[language];
+  const { profile } = useContent();
+  const hero = profile.hero;
+  const githubUrl = `https://github.com/${profile.githubUser}`;
+  const linkedinPath = profile.linkedinUrl.replace(/^https?:\/\/(www\.)?linkedin\.com\//, '');
 
   return (
     <section className="relative pt-12 pb-16 md:pt-18 md:pb-22 border-b border-zinc-200 dark:border-zinc-800/80 overflow-hidden">
@@ -24,12 +29,12 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, o
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium border border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            {t.hero.status}
+            {hero.status[language]}
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/60 text-zinc-600 dark:text-zinc-400">
             <MapPin className="w-3.5 h-3.5 text-zinc-400" />
-            {t.hero.location}
+            {hero.location[language]}
           </div>
         </div>
 
@@ -38,20 +43,20 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, o
           <div className="lg:col-span-8 space-y-6">
             <div>
               <p className="text-sm font-mono uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-2">
-                {t.hero.greeting}
+                {hero.greeting[language]}
               </p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.15]">
-                {t.hero.title}
+                {hero.title[language]}
               </h1>
             </div>
 
             <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed font-normal">
-              {t.hero.subtitle}
+              {hero.subtitle[language]}
             </p>
 
             <div className="p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 text-xs sm:text-sm font-mono text-zinc-700 dark:text-zinc-300 flex items-start gap-2.5">
               <Terminal className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
-              <span>{t.hero.specialization}</span>
+              <span>{hero.specialization[language]}</span>
             </div>
 
             {/* CTAs */}
@@ -83,31 +88,31 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, o
             {/* Social links */}
             <div className="flex items-center gap-4 pt-1 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
               <a
-                href="https://github.com/victor-reghini"
+                href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
               >
                 <GithubIcon className="w-4 h-4" />
-                <span>github/victor-reghini</span>
+                <span>github/{profile.githubUser}</span>
               </a>
 
               <a
-                href="https://linkedin.com/in/victorhugoreghini"
+                href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
               >
                 <LinkedinIcon className="w-4 h-4" />
-                <span>in/victorhugoreghini</span>
+                <span>{linkedinPath}</span>
               </a>
 
               <a
-                href="mailto:victor.hugo.mrts@gmail.com"
+                href={`mailto:${profile.email}`}
                 className="inline-flex items-center gap-1.5 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                <span>victor.hugo.mrts@gmail.com</span>
+                <span>{profile.email}</span>
               </a>
             </div>
           </div>
@@ -123,7 +128,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, o
                   loading="eager"
                 />
                 <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-zinc-900/80 backdrop-blur-sm text-[10px] font-mono text-zinc-200 border border-zinc-700/50">
-                  @victor-reghini
+                  @{profile.githubUser}
                 </div>
               </div>
 
@@ -139,7 +144,7 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, o
                 </div>
 
                 <div className="pt-2 border-t border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
-                  <span>Maringá, PR</span>
+                  <span>{hero.location[language].split(' — ')[0]}</span>
                   <span className="text-emerald-600 dark:text-emerald-400 font-medium">FullStack Java</span>
                 </div>
               </div>
@@ -151,37 +156,37 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onOpenArticles, o
         <div className="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4">
           <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/40">
             <div className="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-zinc-50 font-mono">
-              {t.hero.metrics.experience.value}
+              {hero.metrics.experience.value[language]}
             </div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-              {t.hero.metrics.experience.label}
+              {hero.metrics.experience.label[language]}
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/40">
             <div className="text-2xl sm:text-3xl font-extrabold text-sky-600 dark:text-sky-400 font-mono">
-              {t.hero.metrics.repositories.value}
+              {hero.metrics.repositories.value[language]}
             </div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-              {t.hero.metrics.repositories.label}
+              {hero.metrics.repositories.label[language]}
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/40">
             <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono text-ellipsis overflow-hidden whitespace-nowrap">
-              {t.hero.metrics.enterpriseScale.value}
+              {hero.metrics.enterpriseScale.value[language]}
             </div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-              {t.hero.metrics.enterpriseScale.label}
+              {hero.metrics.enterpriseScale.label[language]}
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-900/40">
             <div className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">
-              {t.hero.metrics.languages.value}
+              {hero.metrics.languages.value[language]}
             </div>
             <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
-              {t.hero.metrics.languages.label}
+              {hero.metrics.languages.label[language]}
             </div>
           </div>
         </div>

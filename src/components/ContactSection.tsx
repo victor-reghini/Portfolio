@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
+import { useContent } from '../content/ContentContext';
 import { Mail, Phone, MapPin, Copy, Check, MessageSquare, ExternalLink, ArrowRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
@@ -11,9 +12,10 @@ export const ContactSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const email = 'victor.hugo.mrts@gmail.com';
-  const phone = '+55 (44) 99853-8784';
-  const whatsappUrl = 'https://wa.me/5544998538784?text=Ol%C3%A1%20Victor,%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.';
+  const { profile } = useContent();
+  const email = profile.email;
+  const phone = profile.phone;
+  const whatsappUrl = `https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage[language])}`;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -126,14 +128,14 @@ export const ContactSection: React.FC = () => {
                   {t.contact.locationLabel}
                 </div>
                 <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Maringá, PR — Brasil (Remoto / Presencial)
+                  {profile.hero.location[language]} (Remoto / Presencial)
                 </div>
               </div>
             </div>
 
             <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center gap-2">
               <a
-                href="https://linkedin.com/in/victorhugoreghini"
+                href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 py-2 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-sky-50 dark:hover:bg-sky-950/40 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 transition-colors"
@@ -143,7 +145,7 @@ export const ContactSection: React.FC = () => {
               </a>
 
               <a
-                href="https://github.com/victor-reghini"
+                href={`https://github.com/${profile.githubUser}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 py-2 px-3 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 transition-colors"

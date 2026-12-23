@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import type { Article } from '../types';
-import { articles } from '../data/articles';
+import { useContent } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { Carousel } from './Carousel';
-import { BookOpen, Clock, Calendar, ArrowRight, Sparkles, FileText, PlusCircle } from 'lucide-react';
+import { BookOpen, Clock, Calendar, ArrowRight, Sparkles, FileText } from 'lucide-react';
 
 interface ArticlesSectionProps {
   onSelectArticle: (article: Article) => void;
@@ -15,6 +15,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
   const { language } = useLanguage();
   const t = translations[language];
 
+  const { articles } = useContent();
   const [selectedTag, setSelectedTag] = useState<string>('all');
 
   // Collect all unique tags
@@ -41,12 +42,6 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({ onSelectArticl
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2 max-w-2xl">
               {t.articles.sectionSubtitle}
             </p>
-          </div>
-
-          {/* Publishing instructions pill */}
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 text-xs font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-50/50 dark:bg-zinc-900/50">
-            <PlusCircle className="w-4 h-4 text-emerald-500" />
-            <span>Adicione novos artigos em: <code className="text-sky-600 dark:text-sky-400">src/data/articles.ts</code></span>
           </div>
         </div>
 
