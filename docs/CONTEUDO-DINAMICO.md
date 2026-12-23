@@ -10,7 +10,7 @@ Projetos, artigos, experiência, formação, habilidades e dados de contato/aber
 
 1. **Firebase Console** → projeto → **Build → Firestore Database → Criar banco** (modo produção).
 2. **Authentication → Método de login → Google → Ativar**. Em *Configurações → Domínios autorizados*, inclua o domínio do site (Netlify) e `localhost`.
-3. **Configurações do projeto → Seus apps → Web (`</>`)** → registre o app e copie a configuração para as variáveis do `.env.example` (local: `.env.local`; produção: *Environment variables* da Netlify). Gere o site de novo.
+3. **Configuração do app web**: já está em `.env.production` (valores públicos, usados no build). Para outro projeto/ambiente, use o modelo `.env.example` (local: `.env.local`; Netlify: *Environment variables*, que têm precedência sobre o arquivo). Gere o site de novo.
 4. **Regras**: publique `firestore.rules` (Console → Firestore → Regras, ou `firebase deploy --only firestore:rules`).
 5. **Primeiro acesso**: abra `https://SEU-SITE/#/admin` e entre com Google. A conta ainda não é administradora e a tela mostra o seu **UID**. No Console, em Firestore, crie a coleção `admins` com um documento cujo **ID é esse UID** (pode ficar sem campos). Recarregue.
 6. No painel, clique em **Importar conteúdo atual**: o conteúdo embutido no código é copiado para o Firestore (não sobrescreve o que já existe). A partir daí tudo é editado pelo painel.
