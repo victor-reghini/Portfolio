@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Code2, DatabaseZap, LogOut, Plus, Save, Trash2 } from 'lucide-react';
+import { ArrowLeft, Code2, Columns2, DatabaseZap, LogOut, Plus, Save, Trash2 } from 'lucide-react';
 import type { Language, PortfolioContent } from '../types';
 import { collections, profileFields, blankObject, prune, slugify, withDefaults, type CollectionKey } from '../content/schema';
 import { COLLECTIONS, deleteItem, isAdmin, loadRemoteContent, saveItem, saveProfile, seedFromStatic, type RemoteContent } from '../content/repository';
@@ -8,6 +8,7 @@ import { useContentState } from '../content/ContentContext';
 import { getFirebase, isFirebaseConfigured, useEmulators } from '../lib/firebase';
 import { LANGUAGES, LANGUAGE_NAMES } from '../lib/i18n';
 import { EditLangContext, Fields } from './fields';
+import { hasPreview, PreviewPane } from './previews';
 
 type Tab = CollectionKey | 'profile';
 type Obj = Record<string, any>;
@@ -21,6 +22,7 @@ const AdminApp: React.FC = () => {
   const [session, setSession] = useState<Session>(null);
   const [ready, setReady] = useState(false);
   const [authError, setAuthError] = useState('');
+  const [wide, setWide] = useState(false);
 
   useEffect(() => {
     document.title = 'Painel · Portfólio';
@@ -82,7 +84,7 @@ const AdminApp: React.FC = () => {
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
       <header className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div className={`${wide ? 'max-w-[1900px]' : 'max-w-6xl'} mx-auto px-4 py-3 flex items-center justify-between gap-3`}>
           <div className="flex items-center gap-3">
             <a href="#/" className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100" title="Voltar ao site"><ArrowLeft className="w-4 h-4" /></a>
             <h1 className="font-bold">Painel do portfólio</h1>
@@ -96,7 +98,7 @@ const AdminApp: React.FC = () => {
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-6">
+      <main className={`${wide ? 'max-w-[1900px]' : 'max-w-6xl'} mx-auto px-4 py-6`}>
         {!ready ? (
           <p className="text-sm text-zinc-500">Carregando…</p>
         ) : !isFirebaseConfigured ? (
@@ -111,7 +113,7 @@ const AdminApp: React.FC = () => {
             <code data-testid="uid">{session.uid}</code> (pode estar vazio) e recarregue esta página.
           </Notice>
         ) : (
-          <Editor />
+          <Editor onWideChange={setWide} />
         )}
       </main>
     </div>
@@ -145,12 +147,15 @@ const Login: React.FC<{ onGoogle: () => void; onEmulator: (e: string, p: string)
   );
 };
 
-const Editor: React.FC = () => {
+const Editor: React.FC<{ onWideChange: (wide: boolean) => void }> = ({ onWideChange }) => {
   const { reload } = useContentState();
   const [tab, setTab] = useState<Tab>('projects');
   const [remote, setRemote] = useState<RemoteContent | null>(null);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // fora de uma coleção com pré-visualização o painel volta à largura normal
+  useEffect(() => { if (tab === 'profile' || !hasPreview(tab)) onWideChange(false); }, [tab, onWideChange]);
 
   const refresh = useCallback(async () => {
     setRemote(await loadRemoteContent());
@@ -217,7 +222,7 @@ const Editor: React.FC = () => {
           <button disabled={busy} onClick={() => void importAll(false)} className={primary}>Importar conteúdo atual</button>
         </div>
       ) : (
-        <CollectionEditor key={tab} name={tab} items={remote[tab] as Obj[]} busy={busy} run={run} />
+        <CollectionEditor key={tab} name={tab} items={remote[tab] as Obj[]} busy={busy} run={run} onWideChange={onWideChange} />
       )}
 
       {remote && missing.length === 0 && (
@@ -249,7 +254,16 @@ const LangTabs: React.FC<{ lang: Language; setLang: (l: Language) => void }> = (
   </div>
 );
 
-const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: boolean; run: Run }> = ({ name, items, busy, run }) => {
+const SPLIT_KEY = 'portfolio-admin:tela-dividida';
+const readSplit = (): boolean => {
+  try {
+    const saved = localStorage.getItem(SPLIT_KEY);
+    if (saved !== null) return saved === '1';
+  } catch { /* sem localStorage */ }
+  return window.innerWidth >= 1280;
+};
+
+const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: boolean; run: Run; onWideChange: (wide: boolean) => void }> = ({ name, items, busy, run, onWideChange }) => {
   const meta = collections[name];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState<Obj | null>(null);
@@ -258,6 +272,21 @@ const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: bool
   const [jsonMode, setJsonMode] = useState(false);
   const [jsonText, setJsonText] = useState('');
   const [jsonError, setJsonError] = useState('');
+  const [split, setSplit] = useState(readSplit);
+  const canPreview = hasPreview(name);
+  const showPreview = canPreview && split && !!draft;
+
+  const toggleSplit = () => {
+    const next = !split;
+    setSplit(next);
+    try { localStorage.setItem(SPLIT_KEY, next ? '1' : '0'); } catch { /* ignora */ }
+  };
+
+  // a tela fica mais larga enquanto a pré-visualização está ativa
+  useEffect(() => {
+    onWideChange(canPreview && split);
+    return () => onWideChange(false);
+  }, [canPreview, split, onWideChange]);
 
   const sorted = useMemo(
     () => [...items].sort((a, b) => name === 'articles' ? String(b.publishedAt).localeCompare(String(a.publishedAt)) : (a.order ?? 1e9) - (b.order ?? 1e9)),
@@ -278,6 +307,12 @@ const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: bool
       setDraft({ ...blankObject(meta.fields), ...(name !== 'articles' ? { order: next } : { publishedAt: new Date().toISOString().slice(0, 10), readTimeMinutes: 5 }), ...(name === 'projects' ? { category: 'fullstack' } : {}) });
     }
   };
+
+  const previewDraft = useMemo<Obj | null>(() => {
+    if (!draft) return null;
+    if (!jsonMode) return draft;
+    try { return JSON.parse(jsonText) as Obj; } catch { return draft; }
+  }, [draft, jsonMode, jsonText]);
 
   const [idText, setIdText] = useState('');
   useEffect(() => setIdText(draft?.id ?? ''), [draft?.id, isNew, selectedId]);
@@ -331,7 +366,7 @@ const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: bool
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
+    <div className={`grid grid-cols-1 gap-6 ${showPreview ? 'lg:grid-cols-[240px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]' : 'lg:grid-cols-[280px_1fr]'}`}>
       <aside className="space-y-2">
         <button onClick={() => open(null)} className={`${primary} w-full justify-center`}><Plus className="w-4 h-4" /> Novo {meta.singular}</button>
         <ul className="space-y-1.5 max-h-[70vh] overflow-y-auto pr-1" aria-label={meta.label}>
@@ -355,6 +390,11 @@ const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: bool
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-bold">{isNew ? `Novo ${meta.singular}` : `Editando: ${meta.title(draft) || selectedId}`}</h2>
               <div className="flex gap-2">
+                {canPreview && (
+                  <button type="button" onClick={toggleSplit} aria-pressed={split} title="Mostra o artigo como no site, ao lado do formulário (melhor em telas largas)" className={`${ghost} ${split ? 'bg-sky-50 dark:bg-sky-950/40 border-sky-500' : ''}`}>
+                    <Columns2 className="w-4 h-4" /> Tela dividida
+                  </button>
+                )}
                 <button type="button" onClick={() => switchJson(!jsonMode)} className={ghost}><Code2 className="w-4 h-4" /> {jsonMode ? 'Formulário' : 'JSON'}</button>
                 {!isNew && <button type="button" disabled={busy} onClick={remove} className={`${ghost} text-red-600`}><Trash2 className="w-4 h-4" /> Excluir</button>}
                 <button type="button" disabled={busy} onClick={() => void save()} className={primary}><Save className="w-4 h-4" /> Salvar</button>
@@ -380,6 +420,12 @@ const CollectionEditor: React.FC<{ name: CollectionKey; items: Obj[]; busy: bool
           </div>
         )}
       </section>
+
+      {showPreview && previewDraft && (
+        <div className="lg:col-span-2 xl:col-span-1 min-w-0">
+          <PreviewPane collection={name} draft={previewDraft} lang={lang} />
+        </div>
+      )}
     </div>
   );
 };
