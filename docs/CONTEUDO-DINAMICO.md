@@ -22,6 +22,7 @@ Quem não está em `admins/` consegue apenas **ler** o conteúdo público; nenhu
 - **Idiomas**: escolha PT/EN/ES/IT/FR no topo do formulário. Idioma em branco usa o português, então é possível cadastrar só em português (ou traduzir depois).
 - **Novo item**: botão *Novo…*; o ID é o identificador único (letras, números, `-`, `_`); em branco, é gerado a partir do título.
 - **Ordem**: `order` menor aparece primeiro (projetos, experiência, formação, habilidades). Artigos ordenam pela data de publicação.
+- **Tela dividida** (artigos): o botão *Tela dividida* mostra, ao lado do formulário, o artigo exatamente como aparece no site e atualiza a cada tecla, sem precisar salvar. Acompanha o idioma em edição (idiomas em branco herdam o português, como no site) e também funciona no modo JSON. Em telas largas (≥1280 px) fica lado a lado; em telas menores vai para baixo do formulário. A escolha fica guardada no navegador.
 - **JSON**: botão *JSON* edita o documento inteiro (útil para colar conteúdo pronto).
 - **Excluir**: sempre deixe ao menos 1 item por seção (seção vazia faz o site voltar ao conteúdo embutido).
 - **Imagens**: informe uma URL (ou um caminho de `public/`, ex.: `./images/projetos/x.webp`). Se configurar o Firebase Storage (`VITE_FIREBASE_STORAGE_BUCKET`, plano Blaze) e publicar `storage.rules`, aparece o botão *Enviar*, que reduz a imagem e a converte para WebP.
