@@ -1,0 +1,6 @@
+# A configuração web do Firebase (VITE_FIREBASE_*) é pública por natureza: vai no bundle de qualquer site
+# Firebase e fica em .env.production. A proteção está nas regras do Firestore/Storage e no login restrito a admins.
+# Sem isto, a varredura de segredos da Netlify trava o deploy ao achar esses valores no repositório e no build.
+# Só estas chaves são liberadas; qualquer outra variável secreta continua sendo verificada.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "VITE_FIREBASE_API_KEY,VITE_FIREBASE_AUTH_DOMAIN,VITE_FIREBASE_PROJECT_ID,VITE_FIREBASE_APP_ID,VITE_FIREBASE_MESSAGING_SENDER_ID,VITE_FIREBASE_STORAGE_BUCKET"
