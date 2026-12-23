@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { ContentProvider } from './content/ContentContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -109,11 +110,31 @@ const MainLayout: React.FC = () => {
   );
 };
 
+// O painel é carregado sob demanda: visitantes do site público não baixam esse código.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+
+const isAdminRoute = () => window.location.hash.startsWith('#/admin');
+
 export default function App() {
+  const [admin, setAdmin] = useState(isAdminRoute());
+  useEffect(() => {
+    const onHash = () => setAdmin(isAdminRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <MainLayout />
+        <ContentProvider>
+          {admin ? (
+            <Suspense fallback={<div className="p-8 text-sm text-zinc-500">Carregando painel…</div>}>
+              <AdminApp />
+            </Suspense>
+          ) : (
+            <MainLayout />
+          )}
+        </ContentProvider>
       </LanguageProvider>
     </ThemeProvider>
   );

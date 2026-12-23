@@ -1,5 +1,5 @@
 import React from 'react';
-import { experiences } from '../data/experience';
+import { useContent } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
@@ -7,6 +7,7 @@ import { Briefcase, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 export const ExperienceSection: React.FC = () => {
   const { language } = useLanguage();
   const t = translations[language];
+  const { experiences } = useContent();
 
   return (
     <section id="experiencia" className="py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800/80">

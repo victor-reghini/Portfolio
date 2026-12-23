@@ -25,6 +25,12 @@ Portfólio moderno, sóbrio e de alta densidade técnica desenvolvido para apres
 
 ---
 
+## ✏️ Conteúdo editável sem código
+
+Projetos, artigos, experiência, formação, habilidades e contato são lidos do **Firebase (Firestore)** e editados no painel **`/#/admin`** (login Google, restrito a administradores). Sem configuração, o site usa o conteúdo embutido em `src/data`. Passo a passo em [`docs/CONTEUDO-DINAMICO.md`](docs/CONTEUDO-DINAMICO.md).
+
+---
+
 ## 🚀 Tecnologias Utilizadas
 
 | Camada | Ferramenta / Biblioteca |

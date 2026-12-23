@@ -6,6 +6,8 @@ export interface ProjectScreenshot {
 }
 
 export interface Project {
+  /** Posição de exibição (menor primeiro). Definida pelo painel admin. */
+  order?: number;
   id: string;
   title: string;
   tagline: Record<Language, string>;
@@ -47,6 +49,8 @@ export interface Article {
 }
 
 export interface ExperienceItem {
+  /** Posição de exibição (menor primeiro). Definida pelo painel admin. */
+  order?: number;
   id: string;
   company: string;
   role: Record<Language, string>;
@@ -58,6 +62,8 @@ export interface ExperienceItem {
 }
 
 export interface EducationItem {
+  /** Posição de exibição (menor primeiro). Definida pelo painel admin. */
+  order?: number;
   id: string;
   institution: string;
   degree: Record<Language, string>;
@@ -66,10 +72,50 @@ export interface EducationItem {
 }
 
 export interface SkillCategory {
+  id?: string;
+  order?: number;
   title: Record<Language, string>;
   skills: {
     name: string;
     level?: string;
     highlight?: boolean;
   }[];
+}
+
+export interface HeroMetric {
+  value: Record<Language, string>;
+  label: Record<Language, string>;
+}
+
+/** Dados pessoais exibidos na abertura, no contato e no rodapé. */
+export interface Profile {
+  email: string;
+  phone: string;
+  whatsappNumber: string;
+  whatsappMessage: Record<Language, string>;
+  githubUser: string;
+  linkedinUrl: string;
+  hero: {
+    greeting: Record<Language, string>;
+    title: Record<Language, string>;
+    subtitle: Record<Language, string>;
+    specialization: Record<Language, string>;
+    location: Record<Language, string>;
+    status: Record<Language, string>;
+    metrics: {
+      experience: HeroMetric;
+      repositories: HeroMetric;
+      enterpriseScale: HeroMetric;
+      languages: HeroMetric;
+    };
+  };
+}
+
+export interface PortfolioContent {
+  projects: Project[];
+  articles: Article[];
+  experiences: ExperienceItem[];
+  education: EducationItem[];
+  skillCategories: SkillCategory[];
+  profile: Profile;
 }

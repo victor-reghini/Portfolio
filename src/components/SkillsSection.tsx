@@ -1,5 +1,5 @@
 import React from 'react';
-import { skillCategories } from '../data/experience';
+import { useContent } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { Code2, Server, Database, Cloud, Terminal } from 'lucide-react';
@@ -7,6 +7,7 @@ import { Code2, Server, Database, Cloud, Terminal } from 'lucide-react';
 export const SkillsSection: React.FC = () => {
   const { language } = useLanguage();
   const t = translations[language];
+  const { skillCategories } = useContent();
 
   const getCategoryIcon = (index: number) => {
     switch (index) {

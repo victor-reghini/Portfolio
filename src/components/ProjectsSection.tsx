@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Project } from '../types';
-import { projects } from '../data/projects';
+import { useContent } from '../content/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../data/translations';
 import { ExternalLink, Info, Layers, Users, Sparkles, Calendar } from 'lucide-react';
@@ -17,6 +17,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
 
   const [filter, setFilter] = useState<'all' | 'fullstack' | 'backend' | 'data-tools'>('all');
 
+  const { projects } = useContent();
   const filteredProjects = projects.filter((project) => {
     if (filter === 'all') return true;
     return project.category === filter;
